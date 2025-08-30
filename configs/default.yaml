@@ -1,0 +1,28 @@
+seed: 42
+data:
+  batch_size: 2000
+  num_workers: 4
+  root: ./data
+model:
+  channels: 64
+  input_size: 28
+  clamp_energy: 1.0        
+  scale: 10.0
+opt:
+  lr: 2e-4
+  weight_decay: 0.0
+train:
+  steps: 40000
+  log_every: 100
+  eval_every: 1000
+  save_every: 5000
+  device: cuda
+sgld:
+  step_size: 1e-2
+  noise_std: 1e-2
+  steps: 60
+  init: buffer
+buffer:
+  size: 10000
+ood:
+  datasets: [FashionMNIST]
